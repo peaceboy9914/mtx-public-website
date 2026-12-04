@@ -14,7 +14,21 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Founder's digital business card contact file (linked from the printed card's QR code).
+      {
+        source: "/mahdi.vcf",
+        headers: [
+          { key: "Content-Type", value: "text/vcard; charset=utf-8" },
+          { key: "Content-Disposition", value: 'inline; filename="Mahdi_Nurazaman.vcf"' },
+        ],
+      },
+    ];
+  },
+  async rewrites() {
+    // The QR code on the printed business card points to /mahdi.
+    return [{ source: "/mahdi", destination: "/card/mahdi.html" }];
   },
 };
 
